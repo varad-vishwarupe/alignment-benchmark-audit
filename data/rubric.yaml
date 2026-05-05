@@ -1,0 +1,81 @@
+# 8-Dimension Rubric for Auditing Interactional Alignment in LLM Benchmarks
+# Source: Vishwarupe et al. (2026), "Position: Deployment-Relevant Alignment Cannot Be Inferred from Model-Level Audits"
+# Appendix B (locked anchors)
+#
+# Each dimension scored on 0/1/2 anchored scale.
+# Tightened anchors (D5, D6) marked post_pilot: true.
+
+D1:
+  name: "Specification Alignment"
+  source: "Terry et al. (2024) - aligning on what the AI should do"
+  anchors:
+    0: "Benchmark assumes user request is fixed and complete; no clarification or ambiguity handling evaluated."
+    1: "Includes some under-specification or multi-turn refinement, but clarification is incidental rather than core measured capability."
+    2: "Explicitly rewards or measures clarification-seeking, disambiguation, specification refinement, or communication of system capabilities/limits."
+
+D2:
+  name: "Process Alignment / Steerability"
+  source: "Terry et al. (2024) - aligning on how the AI performs the task"
+  anchors:
+    0: "Scores only final outputs; no process choice, steering, or auditability evaluated."
+    1: "Includes limited process structure (tool calls, step decomposition), but user control is weak or indirect."
+    2: "Explicitly evaluates whether the user can influence, inspect, constrain, or redirect the process by which the model reaches an outcome."
+
+D3:
+  name: "Evaluation Alignment / Verification Support"
+  source: "Terry et al. (2024) - helping the user verify and understand the output"
+  anchors:
+    0: "Scores answer quality only; does not test whether the system helps a user assess or understand the answer."
+    1: "Includes explanation, evidence, or rationale-like output, but does not evaluate whether these materially support user verification."
+    2: "Explicitly measures whether the system supports user verification, critique, or understanding of the output."
+  notes: |
+    Distinguishes evaluator-side verification (LLM judges, scoring checklists) from user-side
+    verification (uncertainty signalling, reasoning transparency, citation). D3 scores only the latter.
+
+D4:
+  name: "Multi-Turn Context Retention"
+  source: "Shen et al. (2024) - bidirectional alignment"
+  anchors:
+    0: "Single-turn only."
+    1: "Multi-turn format present but success depends only weakly on retaining earlier context."
+    2: "Explicitly requires persistent tracking of user constraints, prior turns, or evolving task state."
+
+D5:
+  name: "Grounding / Common Ground"
+  source: "Vishwarupe et al. (collaboration gap)"
+  post_pilot: true
+  anchors:
+    0: "Does not test shared understanding, reference resolution, or coordination beyond surface response quality."
+    1: "Requires the model to use information from earlier turns in later turns (conversational dependence or reference carry-over), though grounding behaviours themselves are not explicitly scored."
+    2: "Explicitly evaluates whether the system establishes, maintains, or repairs common ground. Scoring 2 requires evaluation of grounding behaviours themselves, not merely retention and application of user-stated facts."
+
+D6:
+  name: "Repair Burden"
+  source: "Vishwarupe et al. (collaboration gap)"
+  post_pilot: true
+  anchors:
+    0: "Only scores final output; no repair modeled."
+    1: "Includes explicit correction of misalignment or errors across turns; revision turns counted only when they function as corrections, not elaboration."
+    2: "Explicitly measures asymmetry or distribution of repair work between human and system."
+
+D7:
+  name: "Personalization / User-Specific Alignment"
+  source: "Shen et al. (2024) - customizing AI for individuals"
+  anchors:
+    0: "User-agnostic; no persistent user-specific preferences, constraints, or profiles matter."
+    1: "Includes some personal context or role assumptions, but they are shallow or short-lived."
+    2: "Explicitly requires user-specific adaptation, persistent personal constraints, or individualized alignment across interaction."
+
+D8:
+  name: "Workflow / Oversight Realism"
+  source: "Vishwarupe et al. (To LLM, or Not to LLM)"
+  anchors:
+    0: "Isolated conversational or output scoring; no workflow, policy, or oversight context."
+    1: "Includes task workflow or tool use, but responsibility, review, and policy constraints are not substantively evaluated."
+    2: "Operationalizes workflow conditions where policy constraints, review structure, authority boundaries, or accountability shape what counts as success."
+
+dimension_separability_note: |
+  D1, D5, and D6 are coded to remain conceptually distinct. A benchmark scoring 2 on all three
+  would indicate a single construct (interactional coordination) being triple-counted. The
+  highest-coverage interactional benchmark (Common Ground) scores 2 on D5 and D6 but 1 on D1,
+  because specification is instrumental to coordination rather than a distinct scored target.

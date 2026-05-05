@@ -1,0 +1,9 @@
+case_id,benchmark,dimension,coder_A,coder_B,final,resolution_basis
+1,MT-Bench,D6,0,1,0,anchor-tightening; corrective not elaborative
+2,CURATe,D5,1,0,1,anchor-tightening; reference carry-over
+3,WildBench,D1,1,0,0,conservative-resolution
+4,WildBench,D4,2,1,1,conservative + senior adjudication
+5,WildBench,D5,1,0,0,conservative; consistent with D4
+6,tau-bench,D1,2,1,1,conservative-resolution
+7,Common Ground,D1,2,1,1,senior adjudication; dimension separability
+8,HELM,D3,1,0,0,conservative-resolution; user-side vs evaluator-side distinction

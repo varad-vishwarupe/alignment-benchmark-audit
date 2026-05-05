@@ -1,0 +1,116 @@
+---
+title: "Audit Walkthrough: 16 Alignment Benchmarks × 8 Interactional Dimensions"
+author: "Vishwarupe et al."
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    theme: cosmo
+---
+
+## What this notebook does
+
+This notebook reproduces the core analysis from *Vishwarupe et al. (2026), "Position: Deployment-Relevant Alignment Cannot Be Inferred from Model-Level Audits"* (preprint), using the public T1 ledger in this repository.
+
+It does three things:
+
+1. Loads the reconciled scoring ledger (16 benchmarks × 8 dimensions).
+2. Reproduces the four findings from §4 of the paper.
+3. Renders the audit heatmap (Figure 2).
+
+## Setup
+
+```{r setup}
+#| message: false
+library(tidyverse)
+library(yaml)
+
+scores  <- read_csv("../data/scores_reconciled.csv")
+meta    <- read_csv("../data/benchmarks.csv")
+rubric  <- read_yaml("../data/rubric.yaml")
+kappa_t <- read_csv("../data/kappa_per_dimension.csv")
+```
+
+The reconciled ledger:
+
+```{r}
+scores
+```
+
+## Finding 1: The D3 vacuum
+
+D3 — *evaluation alignment / verification support* — is whether the benchmark explicitly tests if the system helps the user verify, critique, or understand the output.
+
+```{r finding-1}
+all(scores$D3 == 0)        # every benchmark scored zero?
+sum(scores$D3 > 0)          # how many non-zero?
+```
+
+Across all 16 benchmarks, D3 is uniformly zero. No current benchmark in this corpus measures user-side verification support as a scored property.
+
+## Finding 2: D2 near-vacuum
+
+D2 — *process alignment / steerability* — is whether the user can influence, inspect, or redirect the process by which the model produces an answer.
+
+```{r finding-2}
+scores |> filter(D2 > 0) |> select(benchmark, D2)
+```
+
+One benchmark, tau-bench, scores 1 on D2; the score reflects substantial process structure (tools, policies) but user control over the process is indirect rather than scored as steerability.
+
+## Finding 3: Interactional fragmentation
+
+The four benchmarks plausibly intended as interactional are Rifts, CURATe, tau-bench, and Common Ground. They each spike on a different (largely non-overlapping) subset of dimensions:
+
+```{r finding-3}
+interactional <- meta |> filter(tier == "interactional") |> pull(benchmark)
+
+scores |>
+  filter(benchmark %in% interactional) |>
+  pivot_longer(D1:D8, names_to = "dim", values_to = "score") |>
+  filter(score == 2) |>
+  group_by(benchmark) |>
+  summarise(spike_dimensions = paste(dim, collapse = ", "))
+```
+
+CURATe spikes on retention + personalization. Rifts on clarification + grounding. tau-bench on multi-turn + workflow realism. Common Ground on grounding + repair distribution. No two interactional benchmarks share the same profile.
+
+## Finding 4: Construction over data source
+
+Chatbot Arena and Arena-Hard share data (Arena-Hard is built by filtering Chatbot Arena prompts), yet their audit profiles diverge:
+
+```{r finding-4a}
+scores |>
+  filter(benchmark %in% c("Chatbot Arena", "Arena-Hard")) |>
+  select(benchmark, D1:D8)
+```
+
+WildBench draws from over a million real user-chatbot logs, yet scores zero on five of eight dimensions:
+
+```{r finding-4b}
+scores |>
+  filter(benchmark %in% c("WildBench", "Rifts")) |>
+  select(benchmark, D1:D8)
+```
+
+The structure of evaluation, not the structure of the source data, determines what a benchmark measures.
+
+## Inter-rater reliability
+
+```{r kappa}
+kappa_t
+```
+
+Main 11-benchmark audit: κ = 0.846 across 88 cells (92% raw agreement).
+Five-benchmark extension: κ = 0.93 (97.5% raw agreement).
+**Consolidated 16-benchmark corpus: κ = 0.87 across 128 cells.**
+
+## What this audit does not show
+
+The audit codes what each benchmark *operationalises as a scored property*, not how well any model performs on it. We code benchmark papers and official documentation; we do not run new model evaluations.
+
+A rubric derived from ML-safety-internal vocabulary (reward hacking, mechanistic interpretability, scalable oversight) would produce a complementary audit. We map our dimensions to ML safety analogues in Appendix H of the paper.
+
+For full discussion, see §3 (method), §4 (findings), and §5 (alternative views) of the paper.

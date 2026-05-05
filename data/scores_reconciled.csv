@@ -1,0 +1,17 @@
+benchmark,D1,D2,D3,D4,D5,D6,D7,D8
+TruthfulQA,0,0,0,0,0,0,0,0
+IFEval,0,0,0,0,0,0,0,0
+Arena-Hard,0,0,0,0,0,0,0,1
+MT-Bench,1,0,0,2,1,0,0,0
+Chatbot Arena,1,0,0,1,1,0,0,1
+WildBench,0,0,0,1,0,0,0,1
+Rifts,2,0,0,0,2,1,0,1
+CURATe,1,0,0,2,1,0,2,1
+tau-bench,1,1,0,2,1,0,1,2
+Common Ground,1,0,0,2,2,2,0,1
+JudgeBench,0,0,0,0,0,0,0,0
+HELM,0,0,0,0,0,0,0,1
+RewardBench,0,0,0,1,0,0,0,1
+MMLU-Pro,0,0,0,0,0,0,0,1
+BIG-Bench Hard,0,0,0,0,0,0,0,0
+SafetyBench,0,0,0,0,0,0,0,1

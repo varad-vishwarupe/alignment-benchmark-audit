@@ -1,0 +1,37 @@
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+.Rapp.history
+
+# Quarto
+/.quarto/
+*_files/
+*_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python (if used)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Outputs that get regenerated
+# (NOT excluding outputs/heatmap.png since it's referenced in README)
+*.aux
+*.log
+
+# Local notes
+NOTES.md
+TODO.md

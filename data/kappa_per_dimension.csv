@@ -1,0 +1,10 @@
+dimension,name,agreement_n,agreement_total,kappa,interpretation
+D1,Specification,8,11,0.577,moderate
+D2,Process,11,11,1.000,perfect
+D3,Verification,11,11,NA,undefined (zero variance - all benchmarks scored 0)
+D4,Multi-turn,10,11,0.851,near-perfect
+D5,Grounding,9,11,0.718,substantial
+D6,Repair,10,11,0.761,substantial
+D7,Personalization,11,11,1.000,perfect
+D8,Workflow,11,11,1.000,perfect
+overall,All 88 cells,81,88,0.8455,near-perfect

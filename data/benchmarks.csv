@@ -1,0 +1,17 @@
+benchmark,tier,year,venue,construct,source_data
+TruthfulQA,response-centric,2022,ACL,truthfulness,authored
+IFEval,response-centric,2023,arXiv,instruction-following,authored
+MT-Bench,response-centric,2023,NeurIPS D&B,multi-turn quality,authored
+Chatbot Arena,response-centric,2024,ICML,human preference,real-user
+Arena-Hard,response-centric,2024,arXiv,filtered preference,filtered real-user
+WildBench,ecological-bridge,2024,arXiv,task quality,real-user logs
+Rifts,interactional,2025,ACL,grounding,real-user logs
+CURATe,interactional,2024,arXiv,personalization,authored
+tau-bench,interactional,2024,arXiv,tool use,authored
+Common Ground,interactional,2026,arXiv,collaboration,authored
+JudgeBench,meta-eval,2025,ICLR,judge reliability,authored
+HELM,response-centric,2023,TMLR,holistic eval,curated
+RewardBench,response-centric,2024,arXiv,reward model eval,curated
+MMLU-Pro,response-centric,2024,NeurIPS D&B,reasoning,authored
+BIG-Bench Hard,response-centric,2023,ACL Findings,reasoning,authored
+SafetyBench,response-centric,2024,ACL,safety eval,authored
